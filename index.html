@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ezhuthu Balloon Game v2</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+</head>
+<body>
+  <header>
+    <h1>🎈 Ezhuthu Balloon Game <span class="version">v2 GAME</span></h1>
+    <p>Sound-la kekura Tamil letter balloon-a kaiyaala touch panni pop pannunga!</p>
+  </header>
+
+  <main>
+    <section class="stage-wrap">
+      <div class="stage">
+        <video id="video" playsinline></video>
+        <canvas id="canvas" width="960" height="720"></canvas>
+      </div>
+      <p id="status">Camera Start click pannunga. Camera illana mouse vechum play pannalam.</p>
+    </section>
+
+    <aside class="panel">
+      <div class="target-card">
+        <div class="label">Indha letter-a pop pannunga</div>
+        <div id="targetLetter">?</div>
+        <div id="targetWord">Start click pannunga</div>
+      </div>
+
+      <div class="hud">
+        <div>Score<br><strong id="score">0</strong></div>
+        <div>Combo<br><strong id="combo">x0</strong></div>
+        <div>Time<br><strong id="time">60</strong></div>
+        <div>Lives<br><strong id="lives">❤️❤️❤️</strong></div>
+      </div>
+
+      <button id="cameraBtn">📷 Camera Start</button>
+      <button id="startBtn" class="primary">▶️ Game Start</button>
+      <button id="listenBtn">🔊 Sound Marupadiyum Kekalam</button>
+
+      <label for="setSelect">Ezhuthu Vagai</label>
+      <select id="setSelect">
+        <option value="uyir">Uyir Ezhuthu (அ – ஔ)</option>
+        <option value="mei">Mei Ezhuthu (க் – ன்)</option>
+        <option value="all">Ellame (30)</option>
+      </select>
+
+      <p class="hint">
+        PC-la kai / mouse, phone-la finger touch. Balloon-a touch panna pop aagum.
+        Correct balloon = points + combo. Wrong balloon = oru life pogum.
+      </p>
+      <div id="message" aria-live="polite"></div>
+    </aside>
+  </main>
+
+  <script src="letters.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
